@@ -1,5 +1,5 @@
 import { describe, test, it, expect } from "vitest";
-import { max, fizzBuzz } from "../src/intro.js";
+import { max, fizzBuzz, calculateAverage } from "../src/intro.js";
 
 describe("Max", () => {
   it("should return the first argument when it is greater", () => {
@@ -30,5 +30,23 @@ describe("FizzBuzz", () => {
 
   it("should returns the number as a string if arg is not divisible by 3 or 5", () => {
     expect(fizzBuzz(7)).toBe("7");
+  });
+});
+
+describe("Calculate Average", () => {
+  it("should return NaN for an empty array", () => {
+    expect(calculateAverage([])).toBeNaN();
+  });
+
+  it("should calculate the average of an array with a single number", () => {
+    expect(calculateAverage([5])).toBe(5);
+  });
+
+  it("should calculate the average of an array with two numbers", () => {
+    expect(calculateAverage([5, 15])).toBe(10);
+  });
+
+  it("should calculate the average of an array with three numbers", () => {
+    expect(calculateAverage([10, 20, 30])).toBe(20);
   });
 });
