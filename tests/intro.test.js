@@ -1,5 +1,5 @@
 import { describe, test, it, expect } from "vitest";
-import { max, fizzBuzz, calculateAverage } from "../src/intro.js";
+import { max, fizzBuzz, calculateAverage, factorial } from "../src/intro.js";
 
 describe("Max", () => {
   it("should return the first argument when it is greater", () => {
@@ -48,5 +48,31 @@ describe("Calculate Average", () => {
 
   it("should calculate the average of an array with three numbers", () => {
     expect(calculateAverage([10, 20, 30])).toBe(20);
+  });
+});
+
+describe("Factorial", () => {
+  it("should return 1 for 0!", () => {
+    expect(factorial(0)).toBe(1);
+  });
+
+  it("should return 1 for 1!", () => {
+    expect(factorial(1)).toBe(1);
+  });
+
+  it("should return 2 for 2!", () => {
+    expect(factorial(2)).toBe(2);
+  });
+
+  it("should return 6 for 3!", () => {
+    expect(factorial(3)).toBe(6);
+  });
+
+  it("should return 24 for 4!", () => {
+    expect(factorial(4)).toBe(24);
+  });
+
+  it("should return undefined for negative numbers", () => {
+    expect(factorial(-5)).toBeUndefined();
   });
 });
