@@ -5,6 +5,7 @@ import {
   validateUserInput,
   isPriceInRange,
   isValidUsername,
+  canDrive,
 } from "../src/core";
 
 describe("Test Suite", () => {
@@ -142,5 +143,35 @@ describe("isValidUsername", () => {
   it("should return false if the username is null or undefined", () => {
     expect(isValidUsername(null)).toBe(false);
     expect(isValidUsername(undefined)).toBe(false);
+  });
+});
+
+describe("canDrive", () => {
+  it("should return true if age in the US is equal to 16", () => {
+    expect(canDrive(16, "US")).toBe(true);
+  });
+
+  it("should return true if age in the US is greater than 16", () => {
+    expect(canDrive(17, "US")).toBe(true);
+  });
+
+  it("should return false if age in the US is less than 16", () => {
+    expect(canDrive(15, "US")).toBe(false);
+  });
+
+  it("should return true if age in the UK is equal to 17", () => {
+    expect(canDrive(17, "UK")).toBe(true);
+  });
+
+  it("should return true if age in the UK is greater than 17", () => {
+    expect(canDrive(18, "UK")).toBe(true);
+  });
+
+  it("should return false if age in the UK is less than 17", () => {
+    expect(canDrive(16, "UK")).toBe(false);
+  });
+
+  it("should return error if given invalid country code ", () => {
+    expect(canDrive(17, "IND")).toMatch(/invalid/i);
   });
 });
