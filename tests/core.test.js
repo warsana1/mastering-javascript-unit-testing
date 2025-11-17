@@ -4,6 +4,7 @@ import {
   calculateDiscount,
   validateUserInput,
   isPriceInRange,
+  isValidUsername,
 } from "../src/core";
 
 describe("Test Suite", () => {
@@ -113,5 +114,33 @@ describe("isPriceInRange", () => {
 
   it("should return true  when the price is within the range ", () => {
     expect(isPriceInRange(50, 0, 100)).toBe(true);
+  });
+});
+
+describe("isValidUsername", () => {
+  const minLength = 5;
+  const maxLength = 15;
+
+  it("should return false if the username is too short", () => {
+    expect(isValidUsername("a".repeat(minLength - 1))).toBe(false);
+  });
+
+  it("should return false if the username is too long", () => {
+    expect(isValidUsername("a".repeat(maxLength + 1))).toBe(false);
+  });
+
+  it("should return true if the username is at the min or max length", () => {
+    expect(isValidUsername("a".repeat(minLength))).toBe(true);
+    expect(isValidUsername("a".repeat(maxLength))).toBe(true);
+  });
+
+  it("should return valid if the username is within the minLength and maxLength", () => {
+    expect(isValidUsername("a".repeat(minLength + 1))).toBe(true);
+    expect(isValidUsername("a".repeat(maxLength - 1))).toBe(true);
+  });
+
+  it("should return false if the username is null or undefined", () => {
+    expect(isValidUsername(null)).toBe(false);
+    expect(isValidUsername(undefined)).toBe(false);
   });
 });
