@@ -1,5 +1,5 @@
 import { it, expect, describe } from "vitest";
-import { getCoupons } from "../src/core";
+import { getCoupons, calculateDiscount } from "../src/core";
 
 describe("Test Suite", () => {
   it("test case", () => {
@@ -34,5 +34,28 @@ describe("Get Coupons", () => {
       expect(coupon.discount).toBeGreaterThan(0);
       expect(coupon.discount).toBeLessThanOrEqual(1);
     });
+  });
+});
+
+describe("calculateDiscount", () => {
+  it("should return calculated price after discount", () => {
+    expect(calculateDiscount(10, "SAVE10")).toBe(9);
+    expect(calculateDiscount(10, "SAVE20")).toBe(8);
+  });
+
+  it("should handle non numeric price", () => {
+    expect(calculateDiscount("10", "SAVE10")).toMatch(/invalid/i);
+  });
+
+  it("should handle negative price", () => {
+    expect(calculateDiscount(-10, "SAVE10")).toMatch(/invalid/i);
+  });
+
+  it("should handle non string discount code", () => {
+    expect(calculateDiscount(10, 10)).toMatch(/invalid/i);
+  });
+
+  it("should return original price for unknown discount code", () => {
+    expect(calculateDiscount(10, "UNKNOWN")).toBe(10);
   });
 });
