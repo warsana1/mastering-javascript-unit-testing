@@ -1,5 +1,5 @@
 import { it, expect, describe } from "vitest";
-import { getCoupons, calculateDiscount } from "../src/core";
+import { getCoupons, calculateDiscount, validateUserInput } from "../src/core";
 
 describe("Test Suite", () => {
   it("test case", () => {
@@ -57,5 +57,40 @@ describe("calculateDiscount", () => {
 
   it("should return original price for unknown discount code", () => {
     expect(calculateDiscount(10, "UNKNOWN")).toBe(10);
+  });
+});
+
+describe("validateUserInput", () => {
+  it("should return validation successful if it is a correct input", () => {
+    expect(validateUserInput("warsana", 21)).toMatch(/validation successful/i);
+  });
+
+  it("should return invalid username if it is not a string", () => {
+    expect(validateUserInput(1, 21)).toMatch(/invalid username/i);
+  });
+
+  it("should return invalid username if the string is less than 3 characters", () => {
+    expect(validateUserInput("wa", 21)).toMatch(/invalid username/i);
+  });
+
+  it("should return invalid username if the string is longer than 255 characters", () => {
+    expect(validateUserInput("W".repeat(256), 21)).toMatch(/invalid username/i);
+  });
+
+  it("should return invalid age if it is not a number", () => {
+    expect(validateUserInput("warsana", "21")).toMatch(/invalid age/i);
+  });
+
+  it("should return invalid age if it is less than 18", () => {
+    expect(validateUserInput("warsana", 17)).toMatch(/invalid age/i);
+  });
+
+  it("should return invalid age if it is greater than 100", () => {
+    expect(validateUserInput("warsana", 101)).toMatch(/invalid age/i);
+  });
+
+  it("should return an error if username and age are invalid ", () => {
+    expect(validateUserInput("", 0)).toMatch(/invalid username/i);
+    expect(validateUserInput("", 0)).toMatch(/invalid age/i);
   });
 });
