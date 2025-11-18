@@ -17,6 +17,7 @@ import {
   fetchData,
   Stack,
   createProduct,
+  isStrongPassword,
 } from "../src/core";
 
 describe("Test Suite", () => {
@@ -283,5 +284,31 @@ describe("createProduct", () => {
     const result = createProduct({ name: "Laptop", price: 500 });
     expect(result.success).toBe(true);
     expect(result.message).toBe("Product was successfully published");
+  });
+});
+
+describe("isStrongPassword", () => {
+  it("returns false if password is shorter than 8 characters", () => {
+    expect(isStrongPassword("Aa1")).toBe(false);
+  });
+
+  it("returns false if missing uppercase letter", () => {
+    expect(isStrongPassword("abc12345")).toBe(false);
+  });
+
+  it("returns false if missing lowercase letter", () => {
+    expect(isStrongPassword("ABC12345")).toBe(false);
+  });
+
+  it("returns false if missing number", () => {
+    expect(isStrongPassword("Abcdefgh")).toBe(false);
+  });
+
+  it("returns true if password is strong", () => {
+    expect(isStrongPassword("Abcdef12")).toBe(true);
+  });
+
+  it("returns true for stronger passwords", () => {
+    expect(isStrongPassword("StrongPass123")).toBe(true);
   });
 });
