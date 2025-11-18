@@ -1,11 +1,13 @@
 import { vi, it, expect, describe } from "vitest";
-import { getPriceInCurrency } from "../src/mocking";
+import { getPriceInCurrency, renderPage } from "../src/mocking";
 import { getExchangeRate } from "../src/libs/currency";
 import { getShippingInfo } from "../src/mocking";
 import { getShippingQuote } from "../src/libs/shipping";
+import { trackPageView } from "../src/libs/analytics";
 
 vi.mock("../src/libs/currency");
 vi.mock("../src/libs/shipping");
+vi.mock("../src/libs/analytics");
 
 describe("test suite", () => {
   it("test case", () => {
@@ -44,5 +46,19 @@ describe("getShippingInfo", () => {
     const result = getShippingInfo("France");
 
     expect(result).toMatch(/shipping cost: \$10 \(2 days\)/i);
+  });
+});
+
+describe("renderPage", () => {
+  it("should return correct content", async () => {
+    const result = await renderPage();
+
+    expect(result).toMatch(/content/i);
+  });
+
+  it("should return correct pagePath", async () => {
+    await renderPage();
+
+    expect(trackPageView).toHaveBeenCalledWith("/home");
   });
 });
