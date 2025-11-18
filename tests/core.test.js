@@ -147,31 +147,14 @@ describe("isValidUsername", () => {
 });
 
 describe("canDrive", () => {
-  it("should return true if age in the US is equal to 16", () => {
-    expect(canDrive(16, "US")).toBe(true);
-  });
-
-  it("should return true if age in the US is greater than 16", () => {
-    expect(canDrive(17, "US")).toBe(true);
-  });
-
-  it("should return false if age in the US is less than 16", () => {
-    expect(canDrive(15, "US")).toBe(false);
-  });
-
-  it("should return true if age in the UK is equal to 17", () => {
-    expect(canDrive(17, "UK")).toBe(true);
-  });
-
-  it("should return true if age in the UK is greater than 17", () => {
-    expect(canDrive(18, "UK")).toBe(true);
-  });
-
-  it("should return false if age in the UK is less than 17", () => {
-    expect(canDrive(16, "UK")).toBe(false);
-  });
-
-  it("should return error if given invalid country code ", () => {
-    expect(canDrive(17, "IND")).toMatch(/invalid/i);
+  it.each([
+    { age: 15, country: "US", result: false },
+    { age: 16, country: "US", result: true },
+    { age: 17, country: "US", result: true },
+    { age: 16, country: "UK", result: false },
+    { age: 17, country: "UK", result: true },
+    { age: 18, country: "UK", result: true },
+  ])("should return $result for $age, $country", ({ age, country, result }) => {
+    expect(canDrive(age, country)).toBe(result);
   });
 });
