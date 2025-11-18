@@ -1,8 +1,11 @@
 import { vi, it, expect, describe } from "vitest";
 import { getPriceInCurrency } from "../src/mocking";
 import { getExchangeRate } from "../src/libs/currency";
+import { getShippingInfo } from "../src/mocking";
+import { getShippingQuote } from "../src/libs/shipping";
 
 vi.mock("../src/libs/currency");
+vi.mock("../src/libs/shipping");
 
 describe("test suite", () => {
   it("test case", () => {
@@ -23,5 +26,23 @@ describe("getPriceInCurrency", () => {
     const price = getPriceInCurrency(10, "AUD");
 
     expect(price).toBe(15);
+  });
+});
+
+describe("getShippingInfo", () => {
+  it("should return Shipping Unavailable if quote is not defined", () => {
+    vi.mocked(getShippingQuote).mockReturnValue(null);
+
+    const result = getShippingInfo("France");
+
+    expect(result).toMatch(/unavailable/i);
+  });
+
+  it("should return Shipping quote if quote is defined", () => {
+    vi.mocked(getShippingQuote).mockReturnValue({ cost: 10, estimatedDays: 2 });
+
+    const result = getShippingInfo("France");
+
+    expect(result).toMatch(/shipping cost: \$10 \(2 days\)/i);
   });
 });
