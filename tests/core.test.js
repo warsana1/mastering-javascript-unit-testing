@@ -16,6 +16,7 @@ import {
   canDrive,
   fetchData,
   Stack,
+  createProduct,
 } from "../src/core";
 
 describe("Test Suite", () => {
@@ -260,5 +261,27 @@ describe("Stack", () => {
     stack.clear();
 
     expect(stack.size()).toBe(0);
+  });
+});
+
+describe("createProduct", () => {
+  it("should return error when name is missing", () => {
+    const result = createProduct({ price: 100 });
+    expect(result.success).toBe(false);
+    expect(result.error.code).toBe("invalid_name");
+    expect(result.error.message).toBe("Name is missing");
+  });
+
+  it("should return error when price is missing or invalid", () => {
+    const result = createProduct({ name: "Laptop", price: 0 });
+    expect(result.success).toBe(false);
+    expect(result.error.code).toBe("invalid_price");
+    expect(result.error.message).toBe("Price is missing");
+  });
+
+  it("should return success when product is valid", () => {
+    const result = createProduct({ name: "Laptop", price: 500 });
+    expect(result.success).toBe(true);
+    expect(result.message).toBe("Product was successfully published");
   });
 });
