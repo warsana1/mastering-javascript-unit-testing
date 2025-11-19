@@ -1,4 +1,4 @@
-import { vi, it, expect, describe } from "vitest";
+import { vi, it, expect, describe, beforeAll, beforeEach } from "vitest";
 import {
   getPriceInCurrency,
   login,
@@ -102,6 +102,11 @@ describe("submitOrder", () => {
 
 describe("signUp", () => {
   const email = "test@email.com";
+
+  beforeEach(() => {
+    vi.mocked(sendEmail).mockClear();
+  });
+
   it("should return false if email is invalid", async () => {
     const result = await signUp("a");
 
@@ -117,7 +122,7 @@ describe("signUp", () => {
   it("should send the welcome email if email is valid", async () => {
     const result = await signUp(email);
 
-    expect(sendEmail).toHaveBeenCalled();
+    expect(sendEmail).toHaveBeenCalledOnce();
 
     const args = vi.mocked(sendEmail).mock.calls[0];
     expect(args[0]).toBe(email);
