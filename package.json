@@ -9,11 +9,13 @@
     "preview": "vite preview",
     "test": "vitest",
     "test:ui": "vitest --ui",
-    "coverage": "vitest run --coverage"
+    "coverage": "vitest run --coverage",
+    "format": "prettier . --write"
   },
   "devDependencies": {
     "@vitest/coverage-v8": "^4.0.9",
     "@vitest/ui": "^4.0.9",
+    "prettier": "^3.6.2",
     "vite": "^5.0.0",
     "vitest": "^4.0.9"
   },
