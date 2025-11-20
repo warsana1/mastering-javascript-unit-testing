@@ -1,5 +1,6 @@
 import { vi, it, expect, describe, beforeAll, beforeEach } from "vitest";
 import {
+  getDiscount,
   getPriceInCurrency,
   isOnline,
   login,
@@ -163,5 +164,19 @@ describe("isOnline", () => {
     vi.setSystemTime("2025-01-01 19:59");
 
     expect(isOnline()).toBe(true);
+  });
+});
+
+describe("getDiscount", () => {
+  it("should not return 20% discount if today is not ChristmasDay day", () => {
+    vi.setSystemTime("2025-12-26");
+
+    expect(getDiscount()).toBe(0);
+  });
+
+  it("should return 20% discount if today isChristmasDay day", () => {
+    vi.setSystemTime("2025-12-25");
+
+    expect(getDiscount()).toBe(0.2);
   });
 });
